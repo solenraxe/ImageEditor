@@ -929,7 +929,14 @@ function editBackground(img) {
     addLayer();
     ctx.putImageData(backgroundImageData, 0, 0);
 }
-function addText() {
+function addText(img) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (canvasSizing === "automatic") {
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+    }
+    ctx.drawImage(img, 0, 0)
+
     let text = tTextINP.value;
     let size = tSizeINP.value;
     let color = tColorINP.value;
@@ -1014,7 +1021,7 @@ function processImage(img) {
     } else if (currentMode === "background") {
         editBackground(img);
     } else if (currentMode === "text") {
-        addText();
+        addText(img);
     } else if (currentMode === "transform") {
         transformTool(img);
     }
