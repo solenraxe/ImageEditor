@@ -10,9 +10,11 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "image-editor-exe",
-        "width": 800,
-        "height": 600
+        "title": "Image Editor",
+        "width": 1080,
+        "height": 600,
+        "resizable": true,
+        "maximized": true
       }
     ],
     "security": {
