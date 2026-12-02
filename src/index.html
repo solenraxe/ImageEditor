@@ -8,15 +8,25 @@
       <link rel="icon" type="image/png" href="icon.png" />
     </head>
     <body>
-        <div id="header" class="pres">
-            <h1>Image Editor</h1>
-        </div>
-        <div id="main">
+        <header>
+            <div class="dropdown">
+                <button class="dropdown-trigger" type="button">
+                    <span id="selected-label">File</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </button>
+                <ul class="dropdown-menu" id="menu" hidden>
+                    <li data-value="a">Open</li>
+                    <li data-value="b">Save</li>
+                    <li data-value="c">Save as</li>
+                </ul>
+            </div>
+        </header>
+        <main>
             <div id="mode-list">
                 <p><b>Modes List:</b></p>
 
                 <div class="mode">
-                    <button class="button" id="padding-mode" onclick="changeMode('padding')">↔ Add Padding</button>
+                    <button class="button" id="padding-mode" onclick="changeMode('padding')">Add Padding</button>
                     
                     <div class="input-group" id="p-width">
                         <label for="p-width-inp">Width:</label>
@@ -30,7 +40,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="filter-mode" onclick="changeMode('filter')">🎨 Color Filter</button>
+                    <button class="button" id="filter-mode" onclick="changeMode('filter')">Color Filter</button>
 
                     <div class="input-group" id="f-color">
                         <label for="f-color-inp">Filter's Color:</label>
@@ -39,7 +49,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="replace-mode" onclick="changeMode('replace')">🔀 Replace Color</button>
+                    <button class="button" id="replace-mode" onclick="changeMode('replace')">Replace Color</button>
 
                     <div class="input-group" id="r-color-1">
                         <label for="r-color-1-inp">Original:</label>
@@ -58,7 +68,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="merge-mode" onclick="changeMode('merge')">🖼 Merge Images</button>
+                    <button class="button" id="merge-mode" onclick="changeMode('merge')">Merge Images</button>
 
                     <div class="input-group" id="m-nbr">
                         <label for="m-nbr-inp">Number of Images:</label>
@@ -67,7 +77,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="opacity-mode" onclick="changeMode('opacity')">🔍 Change Opacity</button>
+                    <button class="button" id="opacity-mode" onclick="changeMode('opacity')">Change Opacity</button>
 
                     <div class="input-group" id="o-ratio">
                         <label for="o-ratio-inp">Opacity Ratio:</label>
@@ -76,7 +86,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="flip-mode" onclick="changeMode('flip')">🔄 Flip Image</button>
+                    <button class="button" id="flip-mode" onclick="changeMode('flip')">Flip Image</button>
 
                     <div class="input-group" id="f-direction">
                         <label for="f-direction-inp">Flip Direction:</label>
@@ -88,7 +98,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="round-mode" onclick="changeMode('round')">⚪ Round Corners</button>
+                    <button class="button" id="round-mode" onclick="changeMode('round')">Round Corners</button>
 
                     <div class="input-group" id="r-radius">
                         <label for="r-radius-inp">Radius:</label>
@@ -97,7 +107,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="blur-mode" onclick="changeMode('blur')">🌫 Blur Image</button>
+                    <button class="button" id="blur-mode" onclick="changeMode('blur')">Blur Image</button>
 
                     <div class="input-group" id="b-intensity">
                         <label for="b-intensity-inp">Intensity:</label>
@@ -106,7 +116,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="ratio-mode" onclick="changeMode('ratio')">📐 Change Image Ratio</button>
+                    <button class="button" id="ratio-mode" onclick="changeMode('ratio')">Change Image Ratio</button>
 
                     <div class="input-group" id="r-type">
                         <label for="r-type-inp">Ratio Type:</label>
@@ -130,7 +140,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="background-mode" onclick="changeMode('background')">👨‍🏫 Edit Background</button>
+                    <button class="button" id="background-mode" onclick="changeMode('background')">Edit Background</button>
 
                     <div class="input-group" id="b-type">
                         <label for="b-type-inp">Edit Type:</label>
@@ -153,7 +163,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="text-mode" onclick="changeMode('text')">✍ Text</button>
+                    <button class="button" id="text-mode" onclick="changeMode('text')">Text</button>
 
                     <div class="input-group" id="t-text">
                         <label for="t-text-inp">Text Content:</label>
@@ -172,7 +182,7 @@
                 </div>
 
                 <div class="mode">
-                    <button class="button" id="transform-mode" onclick="changeMode('transform')">📏 Transform</button>
+                    <button class="button" id="transform-mode" onclick="changeMode('transform')">Transform</button>
 
                     <div class="input-group" id="t-type">
                         <label for="t-type-inp">Transform Type:</label>
@@ -186,20 +196,6 @@
             </div>
 
             <div id="main-zone">
-                <div id="top-bar" class="pres">
-                    <label class="button" for="img-input" id="actual-input">Upload Image...</label>
-                    <input type="file" id="img-input" accept=".png, .jpg, .jpeg" multiple>
-                    <button class="button" id="re-edit" onclick="reEdit()">Edit created image</button>
-                    <button class="button" id="download" onclick="download()">Download...</button>
-                    <div id="download-as-zone">
-                        <label for="download-as">Download as...</label>
-                        <select id="download-as" class="sel-inp">
-                            <option value="png">PNG</option>
-                            <option value="jpg">JPEG</option>
-                        </select>
-                    </div>
-                </div>
-
                 <div id="img-zone" class="pres">
                     <div id="render-zone">
                         <div id="input-zone">
@@ -214,7 +210,8 @@
                 </div>
 
                 <div id="bottom-bar" class="pres">
-                    <button class="button">Clear Canvas</button>
+                    <button class="button" onclick="clearCanvas()">Clear Canvas</button>
+                    <button class="button" id="re-edit" onclick="reEdit()">Edit created image</button>
                     <div>
                         <label for="canvas-sizing-inp">Sizing Mode:</label>
                         <select id="canvas-sizing-inp" class="sel-inp">
@@ -238,18 +235,14 @@
             <div id="layer-zone" class="pres">
                     <div id="modify-zone">
                         <p><b>Layers:</b></p>
-                        <button class="button small">&gt;&lt;</button>
-                        <button class="button small"><b>+</b></button>
+                        <button class="button small" onclick="mergeLayers()">&gt;&lt;</button>
+                        <button class="button small" onclick="addLayer()"><b>+</b></button>
                     </div>
                     
                     <div id="layer-display">
                     </div>
                 </div>
-        </div>
-
-        <div id="footer" class="pres">
-            Image Editor by Solenrae
-        </div>
+        </main>
 
         <script src="main.js"></script>
     </body>

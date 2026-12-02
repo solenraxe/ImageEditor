@@ -8,6 +8,24 @@ let imgINP = document.getElementById("img-input");
 let imgINP2 = document.getElementById("img-input-2");
 let dropZone = document.getElementById("input-zone");
 
+const trigger = document.querySelector('.dropdown-trigger');
+const menu = document.getElementById('menu');
+const label = document.getElementById('selected-label');
+
+trigger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+});
+
+menu.addEventListener('click', (e) => {
+  const item = e.target.closest('li');
+  if (!item) return;
+  label.textContent = item.textContent;
+  menu.hidden = true;
+});
+
+document.addEventListener('click', () => { menu.hidden = true; });
+
 
 // Inputs
 // Padding
