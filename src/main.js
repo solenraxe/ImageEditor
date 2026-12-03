@@ -20,7 +20,6 @@ trigger.addEventListener('click', (e) => {
 menu.addEventListener('click', (e) => {
   const item = e.target.closest('li');
   if (!item) return;
-  label.textContent = item.textContent;
   menu.hidden = true;
 });
 
@@ -121,9 +120,6 @@ for (let elem of modesElements[currentMode]) {
 
 
 // Event Listeners
-downloadAs.addEventListener("change", function() {
-    format = downloadAs.value
-})
 bTypeINP.addEventListener("change", function() {
     if (bTypeINP.value === "change") {
         document.getElementById("b-color").style.display = "block";
