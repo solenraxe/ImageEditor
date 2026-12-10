@@ -460,7 +460,7 @@ function onMouseMove(e) {
     offsetY = pos.y - dragStartY;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(image, offsetX, offsetY);
+    ctx.drawImage(image, Math.round(offsetX), Math.round(offsetY));
 }
 function onMouseUp() {
     isDragging = false;
