@@ -1,4 +1,5 @@
 :root {
+    font-family: ComicSans;
     --primary-color: rgb(61, 53, 45);
     --secondary-color: rgb(76, 71, 62);
     --accent-color: #ddbf98;
@@ -15,7 +16,6 @@ html, body {
 body {
     background-color: var(--primary-color);
     color: var(--text-color);
-    font-family: var(--font);
     background-size: 100% 103% ;
     background-image: url("leaves.png");
 }
@@ -418,4 +418,10 @@ input[type="color"]::-moz-color-swatch {
 
 label {
     font-size: 14px;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "ComicSans";
+  src: url("ComicSans.ttf");
 }
