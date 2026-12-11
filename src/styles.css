@@ -4,8 +4,6 @@
     --secondary-color: rgb(76, 71, 62);
     --accent-color: #ddbf98;
     --text-color: #f3e9dc;
-
-    --font: Inter, Poppins, Roboto, sans-serif;
 }
 
 html, body {
@@ -16,7 +14,7 @@ html, body {
 body {
     background-color: var(--primary-color);
     color: var(--text-color);
-    background-size: 100% 103% ;
+    background-size: 100% 103.2% ;
     background-image: url("leaves.png");
 }
 
