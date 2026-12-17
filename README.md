@@ -36,12 +36,17 @@ When you're satisfied with the result, the only thing left for you to do is down
 You also have access to a layer system that allows you to modify multiple images separately, then merge them, without using the merge images tool (which is kinda useless now...)
 
 I also added Keybinds because why not?
+
 Enter : Proccess the image (basically apply the modifications)
+
 Shift + X : Clear canvas (and your mind at the same time)
+
 Escape : Download Image
+
 Tab : Edit the image you created
 
-<img width="465" height="212" alt="image" src="https://github.com/user-attachments/assets/2245c2a3-2a3a-4eb0-be9e-04ac7a5fa9ae" />
+<img width="640" height="340" alt="image" src="https://github.com/user-attachments/assets/fb281af9-d38f-4322-8462-e950267c1f17" />
+
 
 HOW IT WORKS:
 Every time you modify a parameter or update an image, the main script calls a function to process the image, this function will then modify the image according to the mode you chose and the parameters you put.
