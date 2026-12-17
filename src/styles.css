@@ -301,9 +301,21 @@ option {
     font-weight: normal;
 }
 
-#download-as-zone {
+#download {
+    background: none;
+    border: none;
     color: var(--text-color);
-    font-weight: normal;
+    padding: 0;
+    width: 120%;
+    text-align: left;
+}
+#downloadAs {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    padding: 0;
+    width: 120%;
+    text-align: left;
 }
 
 .canvas-size-input {

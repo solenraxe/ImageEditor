@@ -2,7 +2,6 @@
 let renderZone = document.getElementById("render-zone")
 let canvas = document.getElementById("drawing-canvas");
 let image = document.getElementById("source-img");
-let downloadAs = document.getElementById("download-as");
 let layerCont = document.getElementById("layer-display");
 let imgINP = document.getElementById("img-input");
 let imgINP2 = document.getElementById("img-input-2");
@@ -227,6 +226,35 @@ function download() {
     a.href = dataURL;
     a.download = "image." + format;
     a.click();
+}
+async function downloadAs(format = 'png', defaultName = 'image.png') {
+    const { invoke } = window.__TAURI_INTERNALS__;
+
+    const filePath = await invoke('plugin:dialog|save', {
+        options: {
+            defaultPath: defaultName,
+            filters: [{ name: 'Image', extensions: [format] }],
+        },
+    });
+
+    console.log('dialog result:', filePath, typeof filePath);
+
+    if (!filePath) return;
+
+    const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, 'image/' + format)
+    );
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+
+    const fileHandle = await invoke('plugin:fs|open', {
+        path: filePath,
+        options: { create: true, write: true },
+    });
+
+    await invoke('plugin:fs|write', {
+        rid: fileHandle,
+        data: Array.from(bytes),
+    });
 }
 function changeMode(mode) {
     for (let elem of modesElements[currentMode]) {
