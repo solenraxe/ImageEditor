@@ -2,11 +2,27 @@
 let renderZone = document.getElementById("render-zone")
 let canvas = document.getElementById("drawing-canvas");
 let image = document.getElementById("source-img");
-let downloadAs = document.getElementById("download-as");
 let layerCont = document.getElementById("layer-display");
 let imgINP = document.getElementById("img-input");
 let imgINP2 = document.getElementById("img-input-2");
 let dropZone = document.getElementById("input-zone");
+
+const trigger = document.querySelector('.dropdown-trigger');
+const menu = document.getElementById('menu');
+const label = document.getElementById('selected-label');
+
+trigger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+});
+
+menu.addEventListener('click', (e) => {
+  const item = e.target.closest('li');
+  if (!item) return;
+  menu.hidden = true;
+});
+
+document.addEventListener('click', () => { menu.hidden = true; });
 
 
 // Inputs
@@ -19,6 +35,7 @@ let fColorINP = document.getElementById("f-color-inp");
 let rColor1INP = document.getElementById("r-color-1-inp");
 let rColor2INP = document.getElementById("r-color-2-inp");
 let rThresholdINP = document.getElementById("r-threshold-inp");
+let reTypeINP = document.getElementById("r-type-inp");
 // Merge Images
 let mNbrINP = document.getElementById("m-nbr-inp");
 // Opacity
@@ -53,7 +70,7 @@ let canvasHeightINP = document.getElementById("canvas-height-inp");
 let modesElements = {
     "padding": [document.getElementById("p-width"), document.getElementById("p-height")],
     "filter": [document.getElementById("f-color")],
-    "replace": [document.getElementById("r-color-1"), document.getElementById("r-color-2"), document.getElementById("r-threshold")],
+    "replace": [document.getElementById("r-color-1"), document.getElementById("r-color-2"), document.getElementById("r-threshold"), document.getElementById("r-type")],
     "merge": [document.getElementById("m-nbr")],
     "opacity": [document.getElementById("o-ratio")],
     "flip": [document.getElementById("f-direction")],
@@ -103,9 +120,6 @@ for (let elem of modesElements[currentMode]) {
 
 
 // Event Listeners
-downloadAs.addEventListener("change", function() {
-    format = downloadAs.value
-})
 bTypeINP.addEventListener("change", function() {
     if (bTypeINP.value === "change") {
         document.getElementById("b-color").style.display = "block";
@@ -213,6 +227,35 @@ function download() {
     a.href = dataURL;
     a.download = "image." + format;
     a.click();
+}
+async function downloadAs(format = 'png', defaultName = 'image.png') {
+    const { invoke } = window.__TAURI_INTERNALS__;
+
+    const filePath = await invoke('plugin:dialog|save', {
+        options: {
+            defaultPath: defaultName,
+            filters: [{ name: 'Image', extensions: [format] }],
+        },
+    });
+
+    console.log('dialog result:', filePath, typeof filePath);
+
+    if (!filePath) return;
+
+    const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, 'image/' + format)
+    );
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+
+    const fileHandle = await invoke('plugin:fs|open', {
+        path: filePath,
+        options: { create: true, write: true },
+    });
+
+    await invoke('plugin:fs|write', {
+        rid: fileHandle,
+        data: Array.from(bytes),
+    });
 }
 function changeMode(mode) {
     for (let elem of modesElements[currentMode]) {
@@ -446,7 +489,7 @@ function onMouseMove(e) {
     offsetY = pos.y - dragStartY;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(image, offsetX, offsetY);
+    ctx.drawImage(image, Math.round(offsetX), Math.round(offsetY));
 }
 function onMouseUp() {
     isDragging = false;
@@ -554,6 +597,8 @@ function replaceImageColor(img) {
         canvas.height = img.naturalHeight;
     }
 
+    let type = reTypeINP.value;
+
     let rgb = hexToRgb(rColor2INP.value)
     const colorCodes = [rgb.r/255, rgb.g/255, rgb.b/255]
 
@@ -568,11 +613,17 @@ function replaceImageColor(img) {
         if (!checkColClose([data[i], data[i+1], data[i+2]], specColor)) {
             continue;
         }
-        const avgColor = Math.floor((data[i]+data[i+1]+data[i+2])/3)
-
-        data[i] = colorCodes[0] * avgColor;
-        data[i+1] = colorCodes[1] * avgColor;
-        data[i+2] = colorCodes[2] * avgColor;
+        if (type == "relative") {
+            const avgColor = Math.floor((data[i]+data[i+1]+data[i+2])/3)
+            
+            data[i] = colorCodes[0] * avgColor;
+            data[i+1] = colorCodes[1] * avgColor;
+            data[i+2] = colorCodes[2] * avgColor;
+        } else {
+            data[i] = rgb.r;
+            data[i+1] = rgb.g;
+            data[i+2] = rgb.b;
+        }
     }
 
     ctx.putImageData(imageData, 0, 0);

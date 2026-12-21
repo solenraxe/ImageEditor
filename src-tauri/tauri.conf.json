@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "image-editor-exe",
+  "version": "0.1.0",
+  "identifier": "com.solen.image-editor-exe",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Image Editor",
+        "width": 1080,
+        "height": 600,
+        "resizable": true,
+        "maximized": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "linux": {
+      "deb": {
+        "depends": []
+      }
+    },
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}
