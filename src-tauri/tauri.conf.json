@@ -23,7 +23,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["deb"],
+    "targets": ["deb", "nsis", "msi"],
     "linux": {
       "deb": {
         "depends": []
