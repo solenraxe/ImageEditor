@@ -1,8 +1,8 @@
 SETUP INSTRUCTIONS :
--On a Debian-based OS (only Linux is supported), download the ImageEditor.deb file from the latest release.
--Download the app from the .deb file.
--The app should've been installed on your computer with the name "image-editor-exe".
--To contribute, you should setup [Tauri](https://v2.tauri.app/) and clone the repo, then running "npm run tauri dev" while in the folder you cloned it in should work?
+- On a Debian-based OS (only Linux is supported), download the ImageEditor.deb file from the latest release.
+- Download the app from the .deb file.
+- The app should've been installed on your computer with the name "image-editor-exe".
+- To contribute, you should setup [Tauri](https://v2.tauri.app/) and clone the repo, then running "npm run tauri dev" while in the folder you cloned it in should work?
 
 What is this?
 This is a [Tauri](https://v2.tauri.app/) app, meaning it uses html, css and javascript for the frontend of a desktop app, with possibilities to make a backend in Rust (my beloved)
