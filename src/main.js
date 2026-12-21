@@ -35,6 +35,7 @@ let fColorINP = document.getElementById("f-color-inp");
 let rColor1INP = document.getElementById("r-color-1-inp");
 let rColor2INP = document.getElementById("r-color-2-inp");
 let rThresholdINP = document.getElementById("r-threshold-inp");
+let reTypeINP = document.getElementById("r-type-inp");
 // Merge Images
 let mNbrINP = document.getElementById("m-nbr-inp");
 // Opacity
@@ -69,7 +70,7 @@ let canvasHeightINP = document.getElementById("canvas-height-inp");
 let modesElements = {
     "padding": [document.getElementById("p-width"), document.getElementById("p-height")],
     "filter": [document.getElementById("f-color")],
-    "replace": [document.getElementById("r-color-1"), document.getElementById("r-color-2"), document.getElementById("r-threshold")],
+    "replace": [document.getElementById("r-color-1"), document.getElementById("r-color-2"), document.getElementById("r-threshold"), document.getElementById("r-type")],
     "merge": [document.getElementById("m-nbr")],
     "opacity": [document.getElementById("o-ratio")],
     "flip": [document.getElementById("f-direction")],
@@ -596,6 +597,8 @@ function replaceImageColor(img) {
         canvas.height = img.naturalHeight;
     }
 
+    let type = reTypeINP.value;
+
     let rgb = hexToRgb(rColor2INP.value)
     const colorCodes = [rgb.r/255, rgb.g/255, rgb.b/255]
 
@@ -610,11 +613,17 @@ function replaceImageColor(img) {
         if (!checkColClose([data[i], data[i+1], data[i+2]], specColor)) {
             continue;
         }
-        const avgColor = Math.floor((data[i]+data[i+1]+data[i+2])/3)
-
-        data[i] = colorCodes[0] * avgColor;
-        data[i+1] = colorCodes[1] * avgColor;
-        data[i+2] = colorCodes[2] * avgColor;
+        if (type == "relative") {
+            const avgColor = Math.floor((data[i]+data[i+1]+data[i+2])/3)
+            
+            data[i] = colorCodes[0] * avgColor;
+            data[i+1] = colorCodes[1] * avgColor;
+            data[i+2] = colorCodes[2] * avgColor;
+        } else {
+            data[i] = rgb.r;
+            data[i+1] = rgb.g;
+            data[i+2] = rgb.b;
+        }
     }
 
     ctx.putImageData(imageData, 0, 0);
