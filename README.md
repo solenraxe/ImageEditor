@@ -1,7 +1,12 @@
 SETUP INSTRUCTIONS :
-- On a Debian-based OS (only Linux is supported), download the ImageEditor.deb file from the latest release.
-- Download the app from the .deb file.
-- The app should've been installed on your computer with the name "image-editor-exe".
+- On Windows:
+  - Download the ImageEditor-Windows.zip folder
+  - Unzip the folder and double click the .exe file inside
+  - Follow the installation process
+- On a Debian-based OS
+   - Download the ImageEditor.deb file from the latest release.
+   -  Download the app from the .deb file.
+   -  The app should've been installed on your computer with the name "image-editor-exe".
 - To contribute, you should setup [Tauri](https://v2.tauri.app/) and clone the repo, then running "npm run tauri dev" while in the folder you cloned it in should work?
 
 What is this?
